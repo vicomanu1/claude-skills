@@ -5,6 +5,7 @@ Skills para Claude Code con convenciones de trabajo en Azure DevOps.
 | Skill | Para qué |
 |---|---|
 | `fc-conventions` | Work items, nombres de rama, commits, PRs (título y plantillas) y revisión de código |
+| `fc-demo-video` | Videos de demo (1 min, 1920x1080, 60 fps) de plataformas web: grabación determinista, textos de venta y remate con dispositivos |
 
 ## Requisitos
 

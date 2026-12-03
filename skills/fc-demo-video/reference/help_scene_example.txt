@@ -1,0 +1,20 @@
+    const wu = await worldBy(`() => [...document.querySelectorAll('a')].find(a => a.textContent.includes('Odoo') && a.textContent.includes('ERP'))`);
+    await move(wu || [1219, 407], 1.1); await wait(0.3);
+    await click();                                          // abre Odoo Seres
+    await wait(0.9);
+    mark('section');
+    cam = { s: 1.25, cx: 960, cy: 330 }; tw = null; setCam(1.35, 800, 260, 0.9);
+    await wait(1.2);
+    const imgY = await page.evaluate(() => { const i = document.querySelector('button[aria-label^="Ver captura 1"]'); return i ? i.getBoundingClientRect().top + window.scrollY : 1230; });
+    mark('faq');                                            // aquí empieza a bajar
+    setCam(1.0, 960, 540, 0.7);
+    await scrollPage(Math.max(0, imgY - 520), 1.6);
+    const t1 = await worldBy(`() => document.querySelector('button[aria-label^="Ver captura 1"]')`);
+    setCam(1.6, Math.min(1500, (t1 ? t1[0] : 520) + 260), t1 ? t1[1] : 520, 0.9);
+    await wait(0.4);
+    await move(t1 || [516, 520], 0.9); await wait(0.25);
+    await click(); await wait(1.5);                         // se abre la captura del reporte
+    mark('modal');
+    setCam(1.0, 960, 540, 0.8);
+    await wait(0.6);
+    await page.keyboard.press('ArrowRight'); await wait(1.8);   // siguiente captura: el reporte de pesaje

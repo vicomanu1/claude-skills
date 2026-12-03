@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:transparent;overflow:hidden}
+  #root{position:absolute;inset:0;width:1920px;height:1080px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:#0f172a}
+  .col{position:absolute;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:flex;align-items:center;gap:14px;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#6b7385;font-weight:600;margin-bottom:26px}
+  .tag b{color:#e6277e;font-weight:700}
+  .tag i{display:block;width:34px;height:2px;background:#e6277e}
+  .l1,.l2{font-size:52px;line-height:1.08;letter-spacing:-.02em;font-weight:700}
+  .l1{color:#9aa1b3}
+  .l2{color:#0f172a}
+  .sub{margin-top:26px;font-size:23px;line-height:1.5;color:#5d6578;max-width:470px}
+  .stat{display:flex;align-items:baseline;gap:16px;margin-top:34px}
+  .stat .n{font-size:104px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#e6277e;font-variant-numeric:tabular-nums}
+  .stat .u{font-size:22px;color:#5d6578;line-height:1.3;max-width:230px}
+  .win-label{position:absolute;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#7a8296;font-weight:600}
+  /* arriba: titular centrado sobre la ventana */
+  .top .col{left:0;width:1920px;top:0;height:290px;align-items:center;text-align:center}
+  .top .tag{margin-bottom:14px}
+  .top .l1,.top .l2{font-size:50px}
+  .top .sub{display:none}
+  /* levantar la escena: la demo se oscurece y se muestran fragmentos reales con números */
+  .scrim{position:absolute;inset:0;background:rgba(8,13,36,.66)}
+  .lift{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+  .lift .tag{color:#b9c2dc;justify-content:center}
+  .lift .tag b{color:#ff5ca0}.lift .tag i{background:#ff5ca0}
+  .lift .l1{color:#aab4d4;font-size:60px}.lift .l2{color:#fff;font-size:60px}
+  .lift .stat{justify-content:center}
+  .lift .stat .n{color:#ff5ca0;font-size:120px}.lift .stat .u{color:#c8d0e8;font-size:24px;max-width:300px;text-align:left}
+  .cards{display:flex;gap:28px;margin-top:44px;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .card img{display:block;border-radius:10px}
+  .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .end .big{font-size:96px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .end .big span{color:#9aa1b3}
+  .end .small{margin-top:30px;font-size:26px;color:#5d6578}
+  .end .brand{margin-top:56px;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#e6277e;font-weight:700}
+</style></head>
+<body><div id="root"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eout=k=>1-Math.pow(1-k,3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const root=document.getElementById('root');
+const scene=window.SCENE||{beats:[],label:''};
+const lay=scene.layout||'right', win=scene.win||[680,207,1184,666];
+root.className=lay;
+const colLeft=lay==='left'?win[0]+win[2]+56:112, colW=lay==='left'?1920-colLeft-60:540;
+const els=scene.beats.map(b=>{
+  const c=document.createElement('div');
+  const html=`<div class="tag"><span><b>${b.tag}</b> &nbsp;${b.tagText}</span></div>
+   <div class="l1">${b.l1}</div><div class="l2">${b.l2}</div>
+   <div class="sub">${b.sub||''}</div>
+   ${b.stat?`<div class="stat"><div class="n">0</div><div class="u">${b.stat.label}</div></div>`:''}
+   ${b.lift?`<div class="cards">${b.lift.map(i=>`<div class="card"><img src="${i.src}" style="width:${i.w}px"></div>`).join('')}</div>`:''}`;
+  let scrim=null;
+  if(b.lift){c.className='lift';scrim=document.createElement('div');scrim.className='scrim';scrim.style.display='none';root.appendChild(scrim);}
+  else{c.className='col';c.style.left=colLeft+'px';c.style.width=(lay==='top'?1920:colW)+'px';}
+  c.innerHTML=html;c.style.display='none';root.appendChild(c);
+  return {b,c,scrim,parts:[...c.querySelectorAll('.tag,.l1,.l2,.sub,.stat,.cards')],n:c.querySelector('.n')};
+});
+const lab=document.createElement('div');lab.className='win-label';lab.style.left=win[0]+'px';lab.style.top=(win[1]-36)+'px';lab.textContent=scene.label||'';root.appendChild(lab);
+const lab2=document.createElement('div');lab2.className='win-label';lab2.style.right=(1920-win[0]-win[2])+'px';lab2.style.top=(win[1]-36)+'px';lab2.textContent='';root.appendChild(lab2);
+const end=document.createElement('div');end.className='end';end.style.display='none';
+end.innerHTML=`<div class="big"><span>Una plataforma.</span><br>Todo Farmcorp.</div><div class="small">Seguridad · Supply+ · Fidelización · Servicios · Dashboard</div><div class="brand">FC One</div>`;
+root.appendChild(end);
+
+function render(t){
+  let active=false;
+  const showLab=lay!=='full'&&!scene.end;
+  lab.style.display=lab2.style.display=(t>=0&&showLab)?'block':'none';
+  if(showLab){const k=eout(seg(t,0.1,0.7));lab.style.opacity=lab2.style.opacity=k;active=true;}
+  for(const e of els){
+    const {t0,t1}=e.b;
+    if(t<t0-0.01||t>t1+0.5){e.c.style.display='none';if(e.scrim)e.scrim.style.display='none';continue;}
+    e.c.style.display='flex';active=true;
+    const out=seg(t,t1-0.1,t1+0.4);
+    if(e.scrim){e.scrim.style.display='block';e.scrim.style.opacity=eout(seg(t,t0-0.15,t0+0.35))*(1-out);}
+    e.parts.forEach((p,i)=>{
+      const k=eout(seg(t,t0+i*0.12,t0+i*0.12+0.6));
+      p.style.opacity=k*(1-out);
+      p.style.transform=`translateY(${(1-k)*26-out*18}px)`;
+    });
+    if(e.n){const st=e.b.stat,k=eout(seg(t,t0+0.4,t0+1.6));const v=st.to*k;e.n.textContent=(st.dec?v.toFixed(st.dec):Math.round(v))+(st.suffix||'');}
+  }
+  if(scene.end){end.style.display='flex';active=true;const k=eout(seg(t,0.2,1.0));end.style.opacity=k;end.style.transform=`translateY(${(1-k)*22}px)`;}
+  window.__active=active;
+}
+window.render=render;render(-1);
+</script></body></html>
