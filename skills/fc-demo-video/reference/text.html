@@ -55,7 +55,7 @@ const els=scene.beats.map(b=>{
    ${b.stat?`<div class="stat"><div class="n">0</div><div class="u">${b.stat.label}</div></div>`:''}
    ${b.lift?`<div class="cards">${b.lift.map(i=>`<div class="card"><img src="${i.src}" style="width:${i.w}px"></div>`).join('')}</div>`:''}`;
   let scrim=null;
-  if(b.lift){c.className='lift';scrim=document.createElement('div');scrim.className='scrim';scrim.style.display='none';root.appendChild(scrim);}
+  if(b.lift){c.className='lift';if(!b.noScrim){scrim=document.createElement('div');scrim.className='scrim';scrim.style.display='none';root.appendChild(scrim);}}
   else{c.className='col';c.style.left=colLeft+'px';c.style.width=(lay==='top'?1920:colW)+'px';}
   c.innerHTML=html;c.style.display='none';root.appendChild(c);
   return {b,c,scrim,parts:[...c.querySelectorAll('.tag,.l1,.l2,.sub,.stat,.cards')],n:c.querySelector('.n')};
@@ -73,10 +73,11 @@ function render(t){
   if(showLab){const k=eout(seg(t,0.1,0.7));lab.style.opacity=lab2.style.opacity=k;active=true;}
   for(const e of els){
     const {t0,t1}=e.b;
-    if(t<t0-0.01||t>t1+0.5){e.c.style.display='none';if(e.scrim)e.scrim.style.display='none';continue;}
+    const sh=e.b.scrimHold||0;
+    if(t<t0-0.01||t>t1+0.5+sh){e.c.style.display='none';if(e.scrim)e.scrim.style.display='none';continue;}
     e.c.style.display='flex';active=true;
     const out=seg(t,t1-0.1,t1+0.4);
-    if(e.scrim){e.scrim.style.display='block';e.scrim.style.opacity=eout(seg(t,t0-0.15,t0+0.35))*(1-out);}
+    if(e.scrim){e.scrim.style.display='block';e.scrim.style.opacity=eout(seg(t,t0-0.15,t0+0.35))*(1-seg(t,t1-0.1+sh,t1+0.4+sh));}
     e.parts.forEach((p,i)=>{
       const k=eout(seg(t,t0+i*0.12,t0+i*0.12+0.6));
       p.style.opacity=k*(1-out);

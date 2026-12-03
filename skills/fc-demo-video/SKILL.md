@@ -92,3 +92,11 @@ Un beat con `stat:{to,suffix,label}` muestra un número grande que sube contando
 ## Plantillas incluidas (`reference/`)
 
 `record_engine.js`, `mocks.example.js`, `render_text.js`, `text.html`, `bg.html`, `build_final.js` (la ruta del cierre va en la variable de entorno `CIERRE`), `cierre.html` + `render_cierre.js` (animación del logo), `transcript.js`, `devices.html` + `render_devices.js` (remate con dispositivos), `help_scene_example.txt` (flujo del centro de ayuda). Son el código real usado para FC One, con las rutas y escenas de ese caso: **copiarlas y adaptar** `RING` (coordenadas de los módulos), los bloques `if (which === '…')` de cada escena, los mocks y la lista `scenes()`.
+
+## Notas de la última ronda
+
+- **Centro de ayuda sin cortes**: al abrir una guía, la página se desvanece (`#root` con opacidad, cuadro a cuadro) y vuelve a aparecer ya cargada (esperar `img.complete` con `loading='eager'` mientras está oculta). La cámara no se «resetea» con salto: un solo movimiento de zoom que ocurre mientras baja el scroll. En la capa de texto, dos beats seguidos con `lift` comparten un solo velo (`scrimHold` en el primero y `noScrim` en el segundo) para que no parpadee.
+- **Celular con un sitio externo**: `phone.html` + `render_phone.js` generan un `.mov` con transparencia (sitio real en un iframe) que se superpone a la escena (`phone` en la escena de `build_final.js`).
+- **Escena «Próximamente»** (`soon.html` + `render_soon.js`): logo arriba (misma posición que el remate), título y dos columnas grandes; se une con fundido tras los dispositivos.
+- **Recorte de arranque por escena** (`SS` en `build_final.js`): el home se repite al entrar a cada módulo; se puede recortar sin desfasar los textos.
+- **Presupuesto**: ≤ 59 s; al agregar contenido, recortar `TRIMX`/`SS` antes de acelerar.

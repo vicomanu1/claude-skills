@@ -3,8 +3,8 @@
 // Uso: node build_final.js [salida.mp4]      (REUSE=1 reutiliza capas de texto ya hechas)
 const fs = require('fs'); const { spawn, spawnSync } = require('child_process'); const ffmpeg = require('ffmpeg-static');
 const OUT = process.argv[2] || 'final.mp4';
-const TRIMX = { supply: 3.6, fid: 1.1, help: 1.1, dash: 0.6 };
-const SS = { fid: 0.5, supply: 0.5 };   // recorte del arranque (el home se repite al entrar a cada módulo)
+const TRIMX = { supply: 3.9, fid: 1.5, help: 1.1, dash: 0.6 };
+const SS = { fid: 0.5, supply: 0.5, help: 0.8 };   // recorte del arranque (el home se repite al entrar a cada módulo)
 const XF = 0.4, TRIM = 0.62;   // TRIM: espera final recortada de cada escena
 const run = (args, label) => new Promise((res, rej) => {
   const p = spawn(ffmpeg, ['-y', '-hide_banner', '-loglevel', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
@@ -42,8 +42,8 @@ function scenes() {
       B(u.ampliar, u.dur - 0.1, { tag: '03', tagText: 'Análisis de pedidos', l1: 'Amplía la tabla', l2: 'y arma tu vista.' }),
     ] },
     { id: 'help', layout: 'full', label: 'Centro de ayuda', dur: h.dur, beats: [
-      B(0.15, h.question + 0.5, { tag: '04', tagText: 'Centro de ayuda', l1: '¿Necesitas saber qué hacer?', l2: '¿Tienes preguntas sobre los sistemas?', lift: [] }),
-      B(h.section + 0.2, h.modal - 0.3, { tag: '04', tagText: 'Centro de ayuda', l1: 'Guías paso a paso,', l2: 'con capturas reales.', lift: [] }),
+      B(0.95, h.question + 0.5, { tag: '04', tagText: 'Centro de ayuda', l1: '¿Necesitas saber qué hacer?', l2: '¿Tienes preguntas sobre los sistemas?', lift: [], scrimHold: (h.modal - 0.3) - (h.question + 0.5) }),
+      B(h.section + 0.2, h.modal - 0.3, { tag: '04', tagText: 'Centro de ayuda', l1: 'Guías paso a paso,', l2: 'con capturas reales.', lift: [], noScrim: true }),
     ] },
   ];
 }
@@ -66,9 +66,9 @@ function scenes() {
     return run(['-loop', '1', '-framerate', '60', '-i', `bg_${s.layout}.png`, '-ss', String(SS[s.id] || 0), '-i', `seg5_${s.id}.mp4`, '-loop', '1', '-framerate', '60', '-i', `mask_${s.layout}.png`, '-ss', String(SS[s.id] || 0), '-i', `tx_${s.id}.mov`,
       '-filter_complex', `[1:v]scale=${w}:${h}:flags=lanczos,format=rgba[sv];[2:v]crop=${w}:${h}:${x}:${y},format=gray[m];[sv][m]alphamerge[rv];[0:v][rv]overlay=${x}:${y}:shortest=1[a];[a][3:v]overlay=0:0:shortest=1,format=yuv420p[o]`, ...common], 'escena ' + s.id);
   }));
-  await run(['-i', 'ch_devices.mp4', '-t', '7.6', '-c', 'copy', 'ch_devices_t.mp4'], 'remate');
+  await run(['-i', 'ch_devices.mp4', '-t', '4.6', '-c', 'copy', 'ch_devices_t.mp4'], 'remate');
   await run(['-i', CIERRE, '-vf', 'scale=1920:1080:flags=lanczos,fps=60,format=yuv420p', '-c:v', 'libx264', '-crf', '15', '-preset', 'medium', 'ch_end.mp4'], 'cierre');
-  const clips = [{ f: 'part1_login.mp4', dur: durOf('part1_login.mp4') }, ...sc.map(s => ({ f: `ch_${s.id}.mp4`, dur: s.dur - (SS[s.id] || 0) - TRIM - (TRIMX[s.id] || 0) })), { f: 'ch_end.mp4', dur: END.dur }, { f: 'ch_devices_t.mp4', dur: durOf('ch_devices_t.mp4') }];
+  const clips = [{ f: 'part1_login.mp4', dur: durOf('part1_login.mp4') }, ...sc.map(s => ({ f: `ch_${s.id}.mp4`, dur: s.dur - (SS[s.id] || 0) - TRIM - (TRIMX[s.id] || 0) })), { f: 'ch_end.mp4', dur: END.dur }, { f: 'ch_devices_t.mp4', dur: durOf('ch_devices_t.mp4') }, { f: 'ch_soon.mp4', dur: durOf('ch_soon.mp4') }];
   const inputs = clips.flatMap(c => ['-i', c.f]);
   let chain = '', acc = '[0:v]', total = clips[0].dur;
   for (let i = 1; i < clips.length; i++) {

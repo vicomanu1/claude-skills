@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f6f7fb;font-family:'Segoe UI',Inter,system-ui,sans-serif}
+  #bg{position:absolute;inset:0;background:
+    radial-gradient(900px 520px at 90% -2%,rgba(190,206,255,.55),rgba(190,206,255,0) 70%),
+    radial-gradient(700px 480px at 4% 104%,rgba(214,206,250,.55),rgba(214,206,250,0) 70%),#f6f7fb}
+  #logo{position:absolute;left:0;top:0;width:1246px;height:379px;transform-origin:0 0;transform:translate(773.1px,61.15px) scale(.3)}
+  #t{position:absolute;left:0;width:1920px;top:228px;text-align:center;font-size:92px;font-weight:800;letter-spacing:-1.5px;color:#1f2430;opacity:0}
+  #t span{color:#e6277e}
+  .col{position:absolute;top:400px;width:760px}
+  #c1{left:150px}#c2{left:1010px}
+  .hd{font-size:30px;font-weight:700;letter-spacing:6px;color:#e6277e;margin-bottom:26px;opacity:0}
+  .it{font-size:50px;font-weight:700;letter-spacing:-.8px;line-height:1.14;color:#1f2430;margin-bottom:34px;opacity:0}
+</style>
+<div id="bg"></div>
+<img id="logo" alt="">
+<div id="t"><span>Próximamente</span> en FC One</div>
+<div class="col" id="c1"><div class="hd">NUEVOS MÓDULOS</div>
+  <div class="it">Gestión de convenios comerciales para trade marketing</div>
+  <div class="it">Nuevas campañas de fidelización</div>
+  <div class="it">Datasets para gobernanza de datos</div></div>
+<div class="col" id="c2"><div class="hd">INTEGRACIONES</div>
+  <div class="it">Gavetas</div>
+  <div class="it">Sistema de adquisiciones</div>
+  <div class="it">Sistema de activos TI</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const seg=(t,a,b)=>(t-a)/(b-a);
+window.DURATION=5.0;
+window.initLogo=async s=>{$('logo').src=s;await $('logo').decode();};
+const show=(el,t0,t)=>{const a=out(seg(t,t0,t0+.6));el.style.opacity=a;el.style.transform='translateY('+(22*(1-a))+'px)';};
+window.render=function(t){
+  show($('t'),0.15,t);
+  const h=document.querySelectorAll('.hd'),c1=document.querySelectorAll('#c1 .it'),c2=document.querySelectorAll('#c2 .it');
+  show(h[0],0.6,t);c1.forEach((e,i)=>show(e,0.8+i*0.3,t));
+  show(h[1],1.9,t);c2.forEach((e,i)=>show(e,2.1+i*0.3,t));
+};
+</script>

@@ -1,7 +1,7 @@
 const fs = require('fs'); const { spawnSync } = require('child_process'); const ff = require('ffmpeg-static');
 const dur = f => { const r = spawnSync(ff, ['-hide_banner', '-i', f], { encoding: 'utf8' }); const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(r.stderr); return +m[1] * 3600 + +m[2] * 60 + parseFloat(m[3]); };
 const ids = ['dash', 'fid', 'supply', 'help'];
-const clips = [{ id: 'intro', d: dur('part1_login.mp4') }, ...ids.map(i => ({ id: i, d: dur(`ch_${i}.mp4`) })), { id: 'cierre', d: dur('ch_end.mp4') }, { id: 'dispositivos', d: dur('ch_devices_t.mp4') }];
+const clips = [{ id: 'intro', d: dur('part1_login.mp4') }, ...ids.map(i => ({ id: i, d: dur(`ch_${i}.mp4`) })), { id: 'cierre', d: dur('ch_end.mp4') }, { id: 'dispositivos', d: dur('ch_devices_t.mp4') }, { id: 'proximamente', d: dur('ch_soon.mp4') }];
 const XF = 0.4; let start = 0; const fmt = t => { const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(1).padStart(4, '0')}`; };
 const rows = [];
 clips.forEach((c, i) => {
