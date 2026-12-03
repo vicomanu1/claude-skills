@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #ph{position:absolute;left:1500px;top:318px;width:350px;height:722px;opacity:0;transform-origin:50% 100%}
+  #ph .body{position:absolute;inset:0;background:#1b1d24;border-radius:54px;box-shadow:0 34px 70px rgba(20,30,80,.40),0 6px 18px rgba(20,30,80,.25)}
+  #ph .scr{position:absolute;left:12px;top:12px;width:326px;height:698px;border-radius:44px;overflow:hidden;background:#12306f}
+  #ph iframe{border:0;position:absolute;left:0;top:0;width:390px;height:835px;transform-origin:0 0;transform:scale(.8359,.8359)}
+  #ph .notch{position:absolute;left:130px;top:26px;width:90px;height:20px;background:#1b1d24;border-radius:12px;z-index:3}
+</style>
+<div id="ph"><div class="body"></div><div class="notch"></div><div class="scr"><iframe id="f" src="https://navidadazul.farmcorp.com.ec/"></iframe></div></div>
+<script>
+const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+window.render=function(t){const e=out(t/0.8);const el=document.getElementById('ph');
+  el.style.opacity=Math.min(1,e*1.5);el.style.transform='translateY('+(110*(1-e))+'px) scale('+(0.94+0.06*e)+')';window.__active=t>=0;};
+</script>
