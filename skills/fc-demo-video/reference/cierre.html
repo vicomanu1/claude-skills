@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f6f7fb}
+  #bg{position:absolute;inset:0;background:
+    radial-gradient(900px 520px at 90% -2%,rgba(190,206,255,.55),rgba(190,206,255,0) 70%),
+    radial-gradient(700px 480px at 4% 104%,rgba(214,206,250,.55),rgba(214,206,250,0) 70%),#f6f7fb}
+  #fx{position:absolute;left:0;top:0}
+  #logo{position:absolute;left:337px;top:350px;width:1246px;height:379px;overflow:visible}
+</style>
+<div id="bg"></div>
+<svg id="fx" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<div id="holder"></div>
+<script>
+const ease=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const mix=(a,b,f)=>a+(b-a)*f;
+window.DURATION=3.7;
+window.setup=function(svgText){
+  const h=document.getElementById('holder');h.innerHTML=svgText;
+  const svg=h.querySelector('svg');svg.id='logo';svg.setAttribute('width','1246');svg.setAttribute('height','379');
+  const P=[...svg.querySelectorAll('path')];
+  const by=f=>P.filter(p=>p.getAttribute('fill').toUpperCase()===f);
+  const navy=by('#282A7E')[0], right=P.find(p=>p.getAttribute('clip-path')), pink=by('#E82C7E')[0], purple=by('#60348C')[0], fc=by('#2D2D2D');
+  const cel=P.filter(p=>p.getAttribute('fill').toUpperCase()==='#47A2D6'&&!p.getAttribute('clip-path'));
+  cel.sort((a,b)=>{const A=a.getBBox(),B=b.getBBox();return B.width*B.height-A.width*A.height;});
+  const bar=[cel[0]], specks=cel.slice(1);
+  const mk=(arr)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');arr[0].parentNode.insertBefore(g,arr[0]);arr.forEach(e=>g.appendChild(e));return g;};
+  // n y e detrás de la O: se agrupan y se mandan al principio
+  const spL=specks.filter(p=>p.getBBox().x<400), spO=specks.filter(p=>p.getBBox().x>=400);
+  const gN=mk([purple]),gE=mk([pink]),gFC=mk(fc.concat(spL)),gO=mk([navy,right].concat(spO)),gBar=mk(bar);
+  const root=svg;[gN,gE,gFC,gO,gBar].forEach(g=>root.appendChild(g));
+  root.insertBefore(gE,root.firstChild);root.insertBefore(gN,root.firstChild);
+  const bb=navy.getBBox();
+  window.G={gN,gE,gFC,gO,gBar,svg,s:1246/2496,ocx:bb.x+bb.width/2,ocy:bb.y+bb.height/2,R:bb.width/2*1246/2496};
+  // puntos y anillo
+  const fx=document.getElementById('fx');const ns='http://www.w3.org/2000/svg';
+  const ring=document.createElementNS(ns,'circle');ring.setAttribute('fill','none');fx.appendChild(ring);
+  const cols=['#e82c7e','#282a7e','#47a2d6','#60348c'];
+  window.dots=cols.map((c,i)=>{const e=document.createElementNS(ns,'circle');e.setAttribute('fill',c);fx.appendChild(e);return e;});
+  window.ring=ring;
+};
+window.render=function(t){
+  const g=window.G;if(!g)return;
+  const s=g.s, cxF=337+g.ocx*s, cyF=350+g.ocy*s;           // centro final de la O
+  const shift=ease(seg(t,2.35,3.15));                      // la O pasa del centro a su sitio
+  const cx=mix(960,cxF,shift)-0; const dx=cx-cxF;
+  g.svg.style.transform='translateX('+dx+'px)';
+  const mid=g.R-36, cy=cyF;
+  // puntos orbitando
+  const a0=[3.6,5.2,0.5,2.0];
+  const conv=ease(seg(t,1.2,1.75));
+  dots.forEach((d,i)=>{
+    const ang=a0[i]+1.5*(t-0.2)+conv*1.2;
+    const rad=mix(mid*(1+0.09*Math.sin(t*3+i)),mid,conv);
+    const op=out(seg(t,0.1+i*0.07,0.5+i*0.07))*(1-seg(t,1.7,1.95));
+    d.setAttribute('cx',960+Math.cos(ang)*rad);d.setAttribute('cy',cy+Math.sin(ang)*rad);
+    d.setAttribute('r',mix(15,18,conv)*(0.5+0.5*out(seg(t,0.1,0.5)))*(1-0.5*seg(t,1.7,1.95)));
+    d.setAttribute('opacity',op);
+  });
+  // anillo gris que se vuelve azul marino y luego pasa a la O real
+  const gray=[201,205,224],navy=[40,42,126];
+  const k=seg(t,1.55,1.9),col=gray.map((v,i)=>Math.round(mix(v,navy[i],k)));
+  ring.setAttribute('cx',960);ring.setAttribute('cy',cy);ring.setAttribute('r',mid);ring.setAttribute('stroke-width',72);
+  ring.setAttribute('stroke','rgb('+col+')');
+  ring.setAttribute('opacity',mix(0,mix(.55,1,k),out(seg(t,1.1,1.5)))*(1-ease(seg(t,1.95,2.2))));
+  ring.style.display='';
+  // O real (dos colores), barra, n, e, FC
+  g.gO.style.opacity=ease(seg(t,1.95,2.2));
+  const bp=out(seg(t,2.1,2.45));
+  g.gBar.style.opacity=Math.min(1,bp*2);
+  g.gBar.style.transformBox='fill-box';g.gBar.style.transformOrigin='50% 0%';g.gBar.style.transform='scaleY('+mix(.2,1,bp)+')';
+  const rn=ease(seg(t,2.35,2.95)),re=ease(seg(t,2.6,3.2)),rf=out(seg(t,2.85,3.35));
+  g.gN.style.opacity=Math.min(1,rn*1.4);g.gN.style.transform='translateX('+(-420*(1-rn))+'px)';
+  g.gE.style.opacity=Math.min(1,re*1.4);g.gE.style.transform='translateX('+(-620*(1-re))+'px)';
+  g.gFC.style.opacity=rf;g.gFC.style.transform='translateX('+(-60*(1-rf))+'px)';
+};
+</script>

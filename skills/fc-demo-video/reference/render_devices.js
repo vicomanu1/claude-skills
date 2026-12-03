@@ -17,8 +17,8 @@ const sl = ms => new Promise(r => setTimeout(r, ms));
   const frs = page.frames().filter(f => f.url().startsWith(BASE));
   if (frs.length < 3) throw new Error('iframes: ' + frs.length);
   for (const f of frs) await f.evaluate(s => { localStorage.setItem('fc-session', JSON.stringify(s)); location.href = '/home'; }, SESSION);
-  const src = 'data:image/png;base64,' + fs.readFileSync('cierre_last.png').toString('base64');
-  await page.evaluate((s, b) => window.initLogo(s, b), src, [337, 350, 1583, 727]);
+  const src = 'data:image/svg+xml;base64,' + fs.readFileSync('logo_new.svg').toString('base64');
+  await page.evaluate(s => window.initLogo(s), src);
   await sl(5000);
   if (only) { fs.mkdirSync('prev', { recursive: true });
     for (const t of only) { await page.evaluate(t => render(t), t); await page.screenshot({ path: `prev/dev_${String(t).replace('.', '_')}.png` }); }

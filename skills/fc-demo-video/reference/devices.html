@@ -25,7 +25,7 @@
   #pho .notch{position:absolute;left:87px;top:22px;width:62px;height:16px;background:#1b1d24;border-radius:10px;z-index:3}
 </style>
 <div id="bg"></div>
-<canvas id="logo" width="1" height="1"></canvas>
+<img id="logo" alt="">
 <div class="msg" id="m1">Desde cualquier dispositivo,</div>
 <div class="msg" id="m2">FC One está contigo.</div>
 
@@ -44,17 +44,8 @@ function fit(id,w,h,sw,sh){const f=$(id);f.style.width=w+'px';f.style.height=h+'
 fit('ifL',1440,900,892,557);fit('ifT',1024,768,516,386);fit('ifP',390,844,212,466);
 // posiciones finales (esquina sup-izq del dispositivo)
 const POS={lap:{x:600,y:430},tab:{x:30,y:590},pho:{x:1640,y:530}};
-// el logo se recorta del último cuadro del cierre (alto detalle) y se le quita el fondo
-window.initLogo=async function(src,box){
-  const img=new Image();img.src=src;await img.decode();
-  const [x0,y0,x1,y1]=box,pad=6,W=x1-x0+1+pad*2,H=y1-y0+1+pad*2;
-  const c=$('logo');c.width=W;c.height=H;const g=c.getContext('2d');
-  g.drawImage(img,x0-pad,y0-pad,W,H,0,0,W,H);
-  const d=g.getImageData(0,0,W,H),p=d.data,bg=[246,247,251];
-  for(let i=0;i<p.length;i+=4){const df=Math.max(Math.abs(p[i]-bg[0]),Math.abs(p[i+1]-bg[1]),Math.abs(p[i+2]-bg[2]));
-    p[i+3]=Math.max(0,Math.min(255,(df-6)*255/70));}
-  g.putImageData(d,0,0);window.LOGO={x0:x0-pad,y0:y0-pad,W,H};
-};
+// el logo nuevo (SVG, O en dos colores) parte donde termina el cierre
+window.initLogo=async function(src){const l=$('logo');l.src=src;await l.decode();l.style.width='1246px';l.style.height='379px';window.LOGO={x0:337,y0:350,W:1246,H:379};};
 window.render=function(t){
   const L=window.LOGO;if(!L)return;
   // logo: parte donde termina el cierre, sube y se achica
