@@ -3,7 +3,7 @@
 // Uso: node build_final.js [salida.mp4]      (REUSE=1 reutiliza capas de texto ya hechas)
 const fs = require('fs'); const { spawn, spawnSync } = require('child_process'); const ffmpeg = require('ffmpeg-static');
 const OUT = process.argv[2] || 'final.mp4';
-const TRIMX = { supply: 1.2 };
+const TRIMX = { supply: 1.2, fid: 0.6 };
 const XF = 0.4, TRIM = 0.62;   // TRIM: espera final recortada de cada escena
 const run = (args, label) => new Promise((res, rej) => {
   const p = spawn(ffmpeg, ['-y', '-hide_banner', '-loglevel', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
@@ -26,13 +26,13 @@ function durOf(f) {
 function scenes() {
   const d = marks('dash'), f = marks('fid'), u = marks('supply'), h = marks('help');
   return [
-    { id: 'dash', layout: 'full', label: 'Dashboard', dur: d.dur, beats: [
-      B(d.open + 0.1, d.charts - 0.1, { tag: '01', tagText: 'Dashboard', l1: 'Tus tareas,', l2: 'siempre al día.', lift: kpi(500) }),
-      B(d.charts + 0.2, d.dur - 0.1, { tag: '01', tagText: 'Dashboard', l1: 'Avance real', l2: 'frente a lo esperado.', stat: { to: 89, suffix: '%', label: 'de avance real del plan' }, lift: [{ src: 'frag/avance_c.png', w: 980 }] }),
+    { id: 'dash', layout: 'full', label: 'Planificación TI', dur: d.dur, beats: [
+      B(d.open + 0.1, d.charts - 0.1, { tag: '01', tagText: 'Planificación TI', l1: 'Tus tareas,', l2: 'siempre al día.', lift: kpi(500) }),
+      B(d.charts + 0.2, d.dur - 0.1, { tag: '01', tagText: 'Planificación TI', l1: 'Avance real', l2: 'frente a lo esperado.', stat: { to: 89, suffix: '%', label: 'de avance real del plan' }, lift: [{ src: 'frag/avance_c.png', w: 980 }] }),
     ] },
-    { id: 'fid', layout: 'top', label: 'Fidelización', dur: f.dur, beats: [
-      B(0.2, f.open + 1.6, { tag: '02', tagText: 'Fidelización', l1: 'Campañas de puntos,', l2: 'sin salir del portal.' }),
-      B(f.open + 1.9, f.dur - 0.1, { tag: '02', tagText: 'Fidelización', l1: 'Reglas y condiciones,', l2: 'a tu medida.' }),
+    { id: 'fid', layout: 'top', label: 'Campañas', dur: f.dur, beats: [
+      B(0.2, f.url - 1.1, { tag: '02', tagText: 'Campañas', l1: 'Campañas de puntos,', l2: 'sin salir del portal.' }),
+      B(f.url - 0.9, f.dur - 0.1, { tag: '02', tagText: 'Campañas', l1: 'Un enlace público', l2: 'para cada campaña.' }),
     ] },
     { id: 'supply', layout: 'right', label: 'Supply+', dur: u.dur, beats: [
       B(0.2, u.inicio + 0.9, { tag: '03', tagText: 'Supply+', l1: 'Supply+,', l2: 'cada pedido bajo control.' }),
@@ -49,7 +49,7 @@ function scenes() {
 
 (async () => {
   const sc = scenes();
-  const CIERRE = process.env.CIERRE;
+  const CIERRE = process.env.CIERRE || 'cierre_nuevo.mp4';
   const END = { dur: durOf(CIERRE) };
   await Promise.all(sc.map(async s => {
     fs.writeFileSync(`scene_${s.id}.json`, JSON.stringify({ label: s.label, layout: s.layout, win: WIN[s.layout], beats: s.beats, end: !!s.end }));

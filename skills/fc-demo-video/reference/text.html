@@ -63,7 +63,7 @@ const els=scene.beats.map(b=>{
 const lab=document.createElement('div');lab.className='win-label';lab.style.left=win[0]+'px';lab.style.top=(win[1]-36)+'px';lab.textContent=scene.label||'';root.appendChild(lab);
 const lab2=document.createElement('div');lab2.className='win-label';lab2.style.right=(1920-win[0]-win[2])+'px';lab2.style.top=(win[1]-36)+'px';lab2.textContent='';root.appendChild(lab2);
 const end=document.createElement('div');end.className='end';end.style.display='none';
-end.innerHTML=`<div class="big"><span>Una plataforma.</span><br>Todo Farmcorp.</div><div class="small">Seguridad · Supply+ · Fidelización · Servicios · Dashboard</div><div class="brand">FC One</div>`;
+end.innerHTML=`<div class="big"><span>Una plataforma.</span><br>Todo Farmcorp.</div><div class="small">Configuración · Supply+ · Campañas · Datasets · Planificación TI</div><div class="brand">FC One</div>`;
 root.appendChild(end);
 
 function render(t){
