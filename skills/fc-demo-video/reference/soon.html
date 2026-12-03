@@ -10,19 +10,21 @@
   .col{position:absolute;top:400px;width:760px}
   #c1{left:150px}#c2{left:1010px}
   .hd{font-size:30px;font-weight:700;letter-spacing:6px;color:#e6277e;margin-bottom:26px;opacity:0}
-  .it{font-size:50px;font-weight:700;letter-spacing:-.8px;line-height:1.14;color:#1f2430;margin-bottom:34px;opacity:0}
+  .it{font-size:50px;font-weight:700;letter-spacing:-.8px;line-height:1.14;color:#1f2430;margin-bottom:30px;opacity:0}
 </style>
 <div id="bg"></div>
 <img id="logo" alt="">
-<div id="t"><span>Próximamente</span> en FC One</div>
+<div id="t"><span>Próximamente</span></div>
 <div class="col" id="c1"><div class="hd">NUEVOS MÓDULOS</div>
   <div class="it">Gestión de convenios comerciales</div>
   <div class="it">Nuevas campañas de fidelización</div>
   <div class="it">Datasets para gobernanza de datos</div></div>
-<div class="col" id="c2"><div class="hd">INTEGRACIONES</div>
+<div class="col" id="c2"><div class="hd">INCORPORACIONES</div>
   <div class="it">Gavetas</div>
   <div class="it">Sistema de adquisiciones</div>
-  <div class="it">Sistema de activos TI</div></div>
+  <div class="it">Sistema de activos TI</div>
+  <div class="it">Admin FC-Ling</div>
+  <div class="it">FC-Service</div></div>
 <script>
 const $=id=>document.getElementById(id);
 const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
@@ -34,6 +36,6 @@ window.render=function(t){
   show($('t'),0.15,t);
   const h=document.querySelectorAll('.hd'),c1=document.querySelectorAll('#c1 .it'),c2=document.querySelectorAll('#c2 .it');
   show(h[0],0.6,t);c1.forEach((e,i)=>show(e,0.8+i*0.3,t));
-  show(h[1],1.9,t);c2.forEach((e,i)=>show(e,2.1+i*0.3,t));
+  show(h[1],1.9,t);c2.forEach((e,i)=>show(e,2.0+i*0.22,t));
 };
 </script>
