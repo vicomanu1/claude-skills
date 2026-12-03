@@ -42,7 +42,7 @@ function scenes() {
     ] },
     { id: 'help', layout: 'full', label: 'Centro de ayuda', dur: h.dur, beats: [
       B(0.15, h.question + 0.5, { tag: '04', tagText: 'Centro de ayuda', l1: '¿Necesitas saber qué hacer?', l2: '¿Tienes preguntas sobre los sistemas?', lift: [] }),
-      B(h.section + 0.5, h.dur - 0.7 - 0.1, { tag: '04', tagText: 'Centro de ayuda', l1: 'Guías paso a paso,', l2: 'con capturas reales.', lift: [] }),
+      B(h.section + 0.2, h.modal - 0.3, { tag: '04', tagText: 'Centro de ayuda', l1: 'Guías paso a paso,', l2: 'con capturas reales.', lift: [] }),
     ] },
   ];
 }
@@ -63,8 +63,9 @@ function scenes() {
     return run(['-loop', '1', '-framerate', '60', '-i', `bg_${s.layout}.png`, '-i', `seg5_${s.id}.mp4`, '-loop', '1', '-framerate', '60', '-i', `mask_${s.layout}.png`, '-i', `tx_${s.id}.mov`,
       '-filter_complex', `[1:v]scale=${w}:${h}:flags=lanczos,format=rgba[sv];[2:v]crop=${w}:${h}:${x}:${y},format=gray[m];[sv][m]alphamerge[rv];[0:v][rv]overlay=${x}:${y}:shortest=1[a];[a][3:v]overlay=0:0:shortest=1,format=yuv420p[o]`, ...common], 'escena ' + s.id);
   }));
+  await run(['-i', 'ch_devices.mp4', '-t', '5.8', '-c', 'copy', 'ch_devices_t.mp4'], 'remate');
   await run(['-i', CIERRE, '-vf', 'scale=1920:1080:in_range=pc:out_range=tv:flags=lanczos,fps=60,format=yuv420p', '-c:v', 'libx264', '-crf', '15', '-preset', 'medium', 'ch_end.mp4'], 'cierre');
-  const clips = [{ f: 'part1_login.mp4', dur: durOf('part1_login.mp4') }, ...sc.map(s => ({ f: `ch_${s.id}.mp4`, dur: s.dur - TRIM - (TRIMX[s.id] || 0) })), { f: 'ch_end.mp4', dur: END.dur }, { f: 'ch_devices.mp4', dur: durOf('ch_devices.mp4') }];
+  const clips = [{ f: 'part1_login.mp4', dur: durOf('part1_login.mp4') }, ...sc.map(s => ({ f: `ch_${s.id}.mp4`, dur: s.dur - TRIM - (TRIMX[s.id] || 0) })), { f: 'ch_end.mp4', dur: END.dur }, { f: 'ch_devices_t.mp4', dur: durOf('ch_devices_t.mp4') }];
   const inputs = clips.flatMap(c => ['-i', c.f]);
   let chain = '', acc = '[0:v]', total = clips[0].dur;
   for (let i = 1; i < clips.length; i++) {

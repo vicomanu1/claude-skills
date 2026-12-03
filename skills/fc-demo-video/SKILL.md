@@ -57,6 +57,8 @@ Al aplicar esta guía: **no modifiques el repo de la aplicación** (ni sus APIs)
 - **Scroll de página**: el máximo es `scrollHeight - innerHeight`; no apuntar más allá.
 - **Frames del mismo nombre**: en las vistas previas usar tiempos no enteros (`ov_20.5.png`).
 - **El módulo depende de la rama**: tras `git pull` + stash, una pantalla puede volver a «Módulo en construcción». Si el usuario trabaja en una rama o stash, aplica el stash **sin pop** solo para grabar y restaura con `git reset --hard HEAD && git clean -fd` **solo si** el árbol estaba limpio antes de aplicarlo.
+- **Navegar entre páginas de una SPA conserva el scroll**: tras el clic, esperar la nueva ruta y hacer `scrollTo(0,0)` antes del siguiente cuadro; si no, se ve un salto («corte raro»).
+- **Galerías/modales**: dejar la primera captura ≥ 1 s y la importante ≥ 3 s, con la cámara acercada (≈ 1,3×) para que se lea; no poner texto encima ni cortar al cierre enseguida.
 - **Servidor de desarrollo**: apagarlo al terminar (filtrar por línea de comandos `vite.js --port <puerto>`).
 - **Descarga/diálogo del sistema**: denegar descargas y poner `showDirectoryPicker = undefined`, si no el navegador se cierra a mitad de grabación.
 - **Un `FALLO` silencioso**: ejecutar el grabador con `> log 2>&1` y buscar `FALLO|OK seg`; si el `.mp4` es viejo, la ejecución falló.
