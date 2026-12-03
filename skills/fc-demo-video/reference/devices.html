@@ -8,6 +8,9 @@
   .msg{position:absolute;left:0;width:1920px;text-align:center;font-weight:700;letter-spacing:-.5px;opacity:0}
   #m1{top:228px;font-size:58px;color:#6b7280;font-weight:600}
   #m2{top:296px;font-size:76px;color:#1f2430}
+  #s0{top:190px;font-size:28px;letter-spacing:5px;color:#e6277e;font-weight:700}
+  .si{font-size:40px;color:#1f2430;font-weight:600;letter-spacing:-.3px}
+  #s1{top:236px}#s2{top:290px}#s3{top:344px}
   .dev{position:absolute;opacity:0;transform-origin:50% 100%}
   .scr{position:absolute;overflow:hidden;background:#fff}
   .scr iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
@@ -28,6 +31,10 @@
 <img id="logo" alt="">
 <div class="msg" id="m1">Desde cualquier dispositivo,</div>
 <div class="msg" id="m2">FC One está contigo.</div>
+<div class="msg" id="s0">PRÓXIMAMENTE</div>
+<div class="msg si" id="s1">Gestión de convenios comerciales para trade marketing</div>
+<div class="msg si" id="s2">Nuevas campañas de fidelización</div>
+<div class="msg si" id="s3">Datasets para gobernanza de datos</div>
 
 <div class="dev" id="tab"><div class="body"></div><div class="scr"><iframe id="ifT" src="http://localhost:4173/"></iframe></div></div>
 <div class="dev" id="lap"><div class="lid"></div><div class="scr"><iframe id="ifL" src="http://localhost:4173/"></iframe></div><div class="base"></div></div>
@@ -38,7 +45,7 @@ const $=id=>document.getElementById(id);
 const ease=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
 const seg=(t,a,b)=>(t-a)/(b-a);
-window.DURATION=6.4;
+window.DURATION=7.6;
 // iframes: viewport real del dispositivo, escalado a su pantalla
 function fit(id,w,h,sw,sh){const f=$(id);f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+(sw/w)+','+(sh/h)+')';}
 fit('ifL',1440,900,892,557);fit('ifT',1024,768,516,386);fit('ifP',390,844,212,466);
@@ -58,6 +65,10 @@ window.render=function(t){
   const a1=out(seg(t,1.35,2.0)),a2=out(seg(t,1.6,2.25));
   $('m1').style.opacity=a1;$('m1').style.transform='translateY('+(18*(1-a1))+'px)';
   $('m2').style.opacity=a2;$('m2').style.transform='translateY('+(18*(1-a2))+'px)';
+  // el mensaje cede su lugar al aviso de lo que viene
+  const o1=1-ease(seg(t,4.1,4.5));
+  $('m1').style.opacity=a1*o1;$('m2').style.opacity=a2*o1;
+  [['s0',4.5],['s1',4.75],['s2',5.1],['s3',5.45]].forEach(([id,t0])=>{const a=out(seg(t,t0,t0+.6));$(id).style.opacity=a;$(id).style.transform='translateY('+(16*(1-a))+'px)';});
   // dispositivos entran en cascada: laptop, tablet, celular
   const T={lap:2.0,tab:2.55,pho:3.1};
   for(const id in T){const e=out(seg(t,T[id],T[id]+.85)),el=$(id),p=POS[id];
