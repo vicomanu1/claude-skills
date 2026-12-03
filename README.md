@@ -1,6 +1,6 @@
 # claude-skills
 
-Skills para Claude Code con convenciones de trabajo en Azure DevOps.
+Skills para Claude Code del equipo: convenciones de trabajo en Azure DevOps y producción de videos de demo.
 
 | Skill | Para qué |
 |---|---|
@@ -28,9 +28,9 @@ npx skills add vicomanu1/claude-skills --skill fc-demo-video -g -a claude-code -
 - `-a claude-code`: la instala para Claude Code.
 - `-y`: sin preguntas.
 
-Para instalar solo una skill: agrega `-s fc-conventions`.
+Para instalar solo una skill: agrega `-s <nombre>` (`fc-conventions` o `fc-demo-video`).
 
-La skill queda disponible desde el siguiente chat de Claude Code. Se activa sola al nombrar ramas, escribir commits o armar/revisar PRs, o se llama con `/fc-conventions`.
+La skill queda disponible desde el siguiente chat de Claude Code. Se activa sola al nombrar ramas, escribir commits o armar/revisar PRs, o se llama con `/fc-conventions`. `fc-demo-video` se activa al pedir grabar, armar o rehacer un video de demo de una plataforma, o se llama con `/fc-demo-video`.
 
 ## Actualizar
 
