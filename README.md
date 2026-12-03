@@ -18,6 +18,12 @@ Skills para Claude Code con convenciones de trabajo en Azure DevOps.
 npx skills add vicomanu1/claude-skills -g -a claude-code -y
 ```
 
+Para instalar solo la skill de videos de demo:
+
+```powershell
+npx skills add vicomanu1/claude-skills --skill fc-demo-video -g -a claude-code -y
+```
+
 - `-g`: a nivel de usuario, sirve en todos tus repos.
 - `-a claude-code`: la instala para Claude Code.
 - `-y`: sin preguntas.
